@@ -44,6 +44,32 @@ $stmt = $pdo->query("
 $jogos = $stmt->fetchAll();
 
 /* =========================
+   ROTAS E IMAGENS DOS JOGOS
+========================= */
+
+$rotasJogos = [
+    "MathChef" => "mathchef/mathchef.php",
+    "MathSpace" => "mathspace/paginas/mathspace.php",
+    "Memória Matemática" => "memoria-matematica/index.php",
+    "Memoria Matemática" => "memoria-matematica/index.php",
+    "Queimada Matemática" => "queimada-matematica/index.php"
+];
+
+$rotasProximaFase = [
+    "MathChef" => "mathchef/jogar_mathchef.php",
+    "MathSpace" => "mathspace/paginas/jogar_mathspace.php",
+    "Memória Matemática" => "memoria-matematica/index.php",
+    "Memoria Matemática" => "memoria-matematica/index.php",
+    "Queimada Matemática" => "queimada-matematica/index.php"
+];
+
+$imagensJogos = [
+    "Memória Matemática" => "assets/img/memoria.png",
+    "Memoria Matemática" => "assets/img/memoria.png",
+    "Queimada Matemática" => "assets/img/queimada.png"
+];
+
+/* =========================
    PROGRESSO DOS JOGOS
 ========================= */
 
@@ -111,13 +137,10 @@ $proximaFase = $stmt->fetch();
    LINK DA PRÓXIMA FASE
 ========================= */
 
-if ($proximaFase) {
+$linkProximaFase = null;
 
-    if ($proximaFase["jogo_nome"] === "MathChef") {
-        $linkProximaFase = "mathchef/jogar_mathchef.php";
-    } else {
-        $linkProximaFase = "mathspace/paginas/jogar_mathspace.php";
-    }
+if ($proximaFase) {
+    $linkProximaFase = $rotasProximaFase[$proximaFase["jogo_nome"]] ?? null;
 }
 
 /* =========================
@@ -182,6 +205,17 @@ if ($hora < 12) {
     <title>MathRun | Início</title>
 
     <link rel="stylesheet" href="assets/css/inicio.css">
+    <style>
+        .game-cover-icon {
+            display: block;
+            width: 100%;
+            height: 100%;
+            max-width: 150px;
+            max-height: 120px;
+            object-fit: contain;
+            border-radius: 12px;
+        }
+    </style>
 
     <script src="assets/js/tema.js" defer></script>
 
@@ -307,7 +341,7 @@ if ($hora < 12) {
 
         <?php if ($proximaFase): ?>
 
-            <section class="mission <?= ($proximaFase["jogo_nome"] === "MathChef") ? "mission-chef" : "" ?>">
+            <section class="mission <?= ($proximaFase["jogo_nome"] === "MathChef") ? "mission-chef" : (($proximaFase["jogo_nome"] === "Queimada Matemática") ? "mission-queimada" : (($proximaFase["jogo_nome"] === "Memória Matemática" || $proximaFase["jogo_nome"] === "Memoria Matemática") ? "mission-memory" : "")) ?>">
 
                 <div class="mission-content">
 
@@ -345,12 +379,14 @@ if ($hora < 12) {
                     </div>
 
 
-                    <a
-                        href="<?= $linkProximaFase ?>?fase=<?= $proximaFase["id"] ?>"
-                        class="mission-button">
-                        CONTINUAR MISSÃO
-                        <span>→</span>
-                    </a>
+                    <?php if ($linkProximaFase): ?>
+                        <a
+                            href="<?= htmlspecialchars($linkProximaFase, ENT_QUOTES, 'UTF-8') ?>?fase=<?= (int)$proximaFase["id"] ?>"
+                            class="mission-button">
+                            CONTINUAR MISSÃO
+                            <span>→</span>
+                        </a>
+                    <?php endif; ?>
 
                 </div>
 
@@ -376,13 +412,15 @@ if ($hora < 12) {
                     <div class="mission-object">
 
                         <?php if ($proximaFase["jogo_nome"] === "MathChef"): ?>
-
                             🍳
-
-                        <?php else: ?>
-
+                        <?php elseif ($proximaFase["jogo_nome"] === "MathSpace"): ?>
                             🚀
-
+                        <?php elseif ($proximaFase["jogo_nome"] === "Queimada Matemática"): ?>
+                            <img src="assets/img/queimada.jpg" alt="Queimada Matemática" class="game-cover-icon">
+                        <?php elseif ($proximaFase["jogo_nome"] === "Memória Matemática" || $proximaFase["jogo_nome"] === "Memoria Matemática"): ?>
+                            <img src="assets/img/memoria.jpg" alt="Memória Matemática" class="game-cover-icon">
+                        <?php else: ?>
+                            ✦
                         <?php endif; ?>
 
                     </div>
@@ -442,47 +480,79 @@ if ($hora < 12) {
                         ? ($fasesConcluidas / $totalFases) * 100
                         : 0;
 
-                    $isChef =
-                        $jogo["nome"] === "MathChef";
+                    $nomeJogo = $jogo["nome"];
+                    $isChef = $nomeJogo === "MathChef";
+                    $isSpace = $nomeJogo === "MathSpace";
+                    $isMemory = $nomeJogo === "Memória Matemática" || $nomeJogo === "Memoria Matemática";
+                    $isQueimada = $nomeJogo === "Queimada Matemática";
+
+                    $linkJogo = $rotasJogos[$nomeJogo] ?? "#";
+                    $classeJogo = $isChef ? "chef" : ($isSpace ? "space" : ($isMemory ? "memory" : ($isQueimada ? "queimada" : "")));
 
                     ?>
 
                     <a
-                        href="<?= $isChef ? 'mathchef/mathchef.php' : 'mathspace/paginas/mathspace.php' ?>"
-                        class="world-card <?= $isChef ? 'chef' : 'space' ?>">
+                        href="<?= htmlspecialchars($linkJogo, ENT_QUOTES, 'UTF-8') ?>"
+                        class="world-card <?= $classeJogo ?>">
 
                         <div class="world-background">
 
                             <?php if ($isChef): ?>
-
                                 <span>⅓</span>
                                 <span>¼</span>
                                 <span>½</span>
                                 <span>⅔</span>
-
-                            <?php else: ?>
-
+                            <?php elseif ($isSpace): ?>
                                 <span>✦</span>
                                 <span>+</span>
                                 <span>π</span>
                                 <span>×</span>
-
+                            <?php elseif ($isMemory): ?>
+                                <span>?</span>
+                                <span>♧</span>
+                                <span>★</span>
+                                <span>?</span>
+                            <?php elseif ($isQueimada): ?>
+                                <span>●</span>
+                                <span>●</span>
+                                <span>↗</span>
+                                <span>●</span>
                             <?php endif; ?>
 
                         </div>
 
 
                         <div class="world-icon">
-
-                            <?= $isChef ? "🍳" : "🚀" ?>
-
+                            <?php if ($isMemory): ?>
+                                <img src="assets/img/memoria.png" alt="Capa do jogo Memória Matemática" class="game-cover-icon">
+                            <?php elseif ($isQueimada): ?>
+                                <img src="assets/img/queimada.png" alt="Capa do jogo Queimada Matemática" class="game-cover-icon">
+                            <?php elseif ($isChef): ?>
+                                🍳
+                            <?php elseif ($isSpace): ?>
+                                🚀
+                            <?php else: ?>
+                                ✦
+                            <?php endif; ?>
                         </div>
 
 
                         <div class="world-info">
 
                             <span class="world-kicker">
-                                <?= $isChef ? "COZINHA MATEMÁTICA" : "EXPEDIÇÃO ESPACIAL" ?>
+                                <?php
+                                if ($isChef) {
+                                    echo "COZINHA MATEMÁTICA";
+                                } elseif ($isSpace) {
+                                    echo "EXPEDIÇÃO ESPACIAL";
+                                } elseif ($isMemory) {
+                                    echo "DESAFIO DA MEMÓRIA";
+                                } elseif ($isQueimada) {
+                                    echo "QUEIMADA MATEMÁTICA";
+                                } else {
+                                    echo "DESAFIO MATEMÁTICO";
+                                }
+                                ?>
                             </span>
 
                             <h3>
