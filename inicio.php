@@ -194,16 +194,28 @@ if ($hora < 12) {
 
     <?php require_once __DIR__ . '/includes/acessibilidade-head.php'; ?>
     <style>
-        /* Fonte branca nos cards Memória e Queimada */
-        .world-card.memoria .world-info,
-        .world-card.memoria .world-info h3,
-        .world-card.memoria .world-info p,
-        .world-card.memoria .world-kicker,
-        .world-card.queimada .world-info,
-        .world-card.queimada .world-info h3,
-        .world-card.queimada .world-info p,
-        .world-card.queimada .world-kicker {
+        /* MEMÓRIA MATEMÁTICA */
+        .world-card.memory,
+        .world-card.memory * {
             color: #ffffff !important;
+        }
+
+        .world-card.memory .world-progress,
+        .world-card.memory .world-progress span,
+        .world-card.memory .world-progress strong,
+        .world-card.memory .world-info h3,
+        .world-card.memory .world-info p,
+        .world-card.memory .world-kicker,
+        .world-card.memory .world-arrow {
+            color: #ffffff !important;
+        }
+
+        .world-card.memory .progress-track {
+            background: rgba(255, 255, 255, 0.35);
+        }
+
+        .world-card.memory .progress-fill {
+            background: #ffffff;
         }
     </style>
 </head>
