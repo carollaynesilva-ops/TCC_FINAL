@@ -512,7 +512,7 @@ if ($hora < 12) {
                         $imagemFundo = "assets/img/memoria.jpg";
                         $mostrarDecoracao = false;
                     } elseif (strpos($nomeJogo, "queimada") === 0) {
-                        $rotaJogo = "queimada-matematica/index.php";
+                        $rotaJogo = "queimada-matematica/index_queimada_matematica.php";
                         $classeJogo = "queimada";
                         $iconeJogo = "🏐";
                         $kickerJogo = "QUEIMADA MATEMÁTICA";
