@@ -77,6 +77,7 @@ $jogoId = (int) $jogo["id"];
 $stmt = $pdo->prepare("
     SELECT
         q.id,
+        q.fase_id,
         q.pergunta AS enunciado,
         q.resposta_correta,
         f.nivel_dificuldade AS dificuldade,
@@ -114,6 +115,7 @@ foreach ($perguntasBanco as $pergunta) {
 
     $perguntasPublicas[] = [
         "id" => (int) $pergunta["id"],
+        "fase_id" => (int) $pergunta["fase_id"],
         "enunciado" => $pergunta["enunciado"],
         "resposta_correta" => $pergunta["resposta_correta"],
         "dificuldade" => $pergunta["dificuldade"],

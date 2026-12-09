@@ -145,15 +145,11 @@ $imagensMedalhas = [
 
     <meta charset="UTF-8">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Conquistas | MathRun</title>
 
-    <link
-        rel="stylesheet"
-        href="assets/css/conquistas.css">
+    <link rel="stylesheet" href="assets/css/conquistas.css">
 
     <?php require_once __DIR__ . '/includes/acessibilidade-head.php'; ?>
 </head>
@@ -183,9 +179,7 @@ $imagensMedalhas = [
                 Ranking
             </a>
 
-            <a
-                href="conquistas.php"
-                class="active">
+            <a href="conquistas.php" class="active">
                 Conquistas
             </a>
 
@@ -199,24 +193,15 @@ $imagensMedalhas = [
 
             <div class="theme-switcher">
 
-                <button
-                    type="button"
-                    data-theme-option="light"
-                    title="Tema claro">
+                <button type="button" data-theme-option="light" title="Tema claro">
                     ☀
                 </button>
 
-                <button
-                    type="button"
-                    data-theme-option="dark"
-                    title="Tema escuro">
+                <button type="button" data-theme-option="dark" title="Tema escuro">
                     ☾
                 </button>
 
-                <button
-                    type="button"
-                    data-theme-option="pink"
-                    title="Tema rosa">
+                <button type="button" data-theme-option="pink" title="Tema rosa">
                     ♡
                 </button>
 
@@ -247,10 +232,7 @@ $imagensMedalhas = [
 
             <!-- LOGOUT -->
 
-            <a
-                href="logout.php"
-                class="logout"
-                title="Sair">
+            <a href="logout.php" class="logout" title="Sair">
                 ↪
             </a>
 
@@ -335,8 +317,7 @@ $imagensMedalhas = [
 
             <div class="progress-bar">
 
-                <div
-                    style="width: <?= $porcentagem ?>%;"></div>
+                <div style="width: <?= $porcentagem ?>%;"></div>
 
             </div>
 
@@ -401,13 +382,12 @@ $imagensMedalhas = [
                 ?>
 
 
-                <article
-                    class="
+                <article class="
                     achievement-card
                     <?= $desbloqueada
                         ? 'unlocked'
                         : 'locked'
-                    ?>
+                        ?>
                 ">
 
 
@@ -420,10 +400,8 @@ $imagensMedalhas = [
 
                         <?php if ($imagemMedalha): ?>
 
-                            <img
-                                src="assets/img/<?= htmlspecialchars($imagemMedalha) ?>"
-                                alt="<?= htmlspecialchars($medalha['nome']) ?>"
-                                class="medal-image">
+                            <img src="assets/img/<?= htmlspecialchars($imagemMedalha) ?>"
+                                alt="<?= htmlspecialchars($medalha['nome']) ?>" class="medal-image">
 
                         <?php else: ?>
 
@@ -432,7 +410,7 @@ $imagensMedalhas = [
                                 <?= $desbloqueada
                                     ? '🏆'
                                     : '🔒'
-                                ?>
+                                    ?>
 
                             </div>
 
@@ -472,7 +450,7 @@ $imagensMedalhas = [
                             <?= $desbloqueada
                                 ? 'DESBLOQUEADA'
                                 : 'BLOQUEADA'
-                            ?>
+                                ?>
 
                         </span>
 
