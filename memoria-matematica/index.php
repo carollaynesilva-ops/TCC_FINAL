@@ -369,7 +369,7 @@ window.MathPlayMemoria = {
 
 <!-- JAVASCRIPT DO JOGO -->
 
-<script src="assets/js/memoria-matematica.js"></script>
+<script src="../assets/js/memoria-matematica.js"></script>
 
 <?php require_once __DIR__ . '/../includes/acessibilidade.php'; ?>
 
