@@ -207,7 +207,7 @@ if ($hora < 12) {
         .world-card.memory .world-info p,
         .world-card.memory .world-kicker,
         .world-card.memory .world-arrow {
-            color: #ffffff !important;
+            color: #000000 !important;
         }
 
         .world-card.memory .progress-track {
