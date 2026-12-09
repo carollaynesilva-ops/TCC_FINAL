@@ -44,32 +44,6 @@ $stmt = $pdo->query("
 $jogos = $stmt->fetchAll();
 
 /* =========================
-   ROTAS E IMAGENS DOS JOGOS
-========================= */
-
-$rotasJogos = [
-    "MathChef" => "mathchef/mathchef.php",
-    "MathSpace" => "mathspace/paginas/mathspace.php",
-    "Memória Matemática" => "memoria-matematica/index.php",
-    "Memoria Matemática" => "memoria-matematica/index.php",
-    "Queimada Matemática" => "queimada-matematica/index.php"
-];
-
-$rotasProximaFase = [
-    "MathChef" => "mathchef/jogar_mathchef.php",
-    "MathSpace" => "mathspace/paginas/jogar_mathspace.php",
-    "Memória Matemática" => "memoria-matematica/index.php",
-    "Memoria Matemática" => "memoria-matematica/index.php",
-    "Queimada Matemática" => "queimada-matematica/index.php"
-];
-
-$imagensJogos = [
-    "Memória Matemática" => "assets/img/memoria.png",
-    "Memoria Matemática" => "assets/img/memoria.png",
-    "Queimada Matemática" => "assets/img/queimada.png"
-];
-
-/* =========================
    PROGRESSO DOS JOGOS
 ========================= */
 
@@ -140,7 +114,18 @@ $proximaFase = $stmt->fetch();
 $linkProximaFase = null;
 
 if ($proximaFase) {
-    $linkProximaFase = $rotasProximaFase[$proximaFase["jogo_nome"]] ?? null;
+
+    $nomeProximoJogo = strtolower(trim($proximaFase["jogo_nome"]));
+
+    if ($nomeProximoJogo === "mathchef") {
+        $linkProximaFase = "mathchef/jogar_mathchef.php";
+    } elseif ($nomeProximoJogo === "mathspace") {
+        $linkProximaFase = "mathspace/paginas/jogar_mathspace.php";
+    } elseif (strpos($nomeProximoJogo, "mem") === 0) {
+        $linkProximaFase = "memoria-matematica/index.php";
+    } elseif (strpos($nomeProximoJogo, "queimada") === 0) {
+        $linkProximaFase = "queimada-matematica/index_queimada_matematica.php";
+    }
 }
 
 /* =========================
@@ -155,14 +140,14 @@ $stmt = $pdo->prepare("
 
 $stmt->execute([$usuarioId]);
 
-$totalMedalhas = (int)$stmt->fetchColumn();
+$totalMedalhas = (int) $stmt->fetchColumn();
 
 /* =========================
    NÍVEL / XP
 ========================= */
 
-$xp = (int)$usuario["xp"];
-$nivel = (int)$usuario["nivel"];
+$xp = (int) $usuario["xp"];
+$nivel = (int) $usuario["nivel"];
 
 $xpPorNivel = 500;
 
@@ -178,7 +163,7 @@ if ($porcentagemXP > 100) {
    HORÁRIO
 ========================= */
 
-$hora = (int)date("H");
+$hora = (int) date("H");
 
 if ($hora < 12) {
     $saudacao = "Bom dia";
@@ -198,24 +183,11 @@ if ($hora < 12) {
 
     <meta charset="UTF-8">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>MathRun | Início</title>
 
     <link rel="stylesheet" href="assets/css/inicio.css">
-    <style>
-        .game-cover-icon {
-            display: block;
-            width: 100%;
-            height: 100%;
-            max-width: 150px;
-            max-height: 120px;
-            object-fit: contain;
-            border-radius: 12px;
-        }
-    </style>
 
     <script src="assets/js/tema.js" defer></script>
 
@@ -242,24 +214,15 @@ if ($hora < 12) {
 
             <div class="theme-switcher">
 
-                <button
-                    type="button"
-                    data-theme-option="light"
-                    title="Tema claro">
+                <button type="button" data-theme-option="light" title="Tema claro">
                     ☀
                 </button>
 
-                <button
-                    type="button"
-                    data-theme-option="dark"
-                    title="Tema escuro">
+                <button type="button" data-theme-option="dark" title="Tema escuro">
                     ☾
                 </button>
 
-                <button
-                    type="button"
-                    data-theme-option="pink"
-                    title="Tema rosa">
+                <button type="button" data-theme-option="pink" title="Tema rosa">
                     ♡
                 </button>
 
@@ -341,7 +304,7 @@ if ($hora < 12) {
 
         <?php if ($proximaFase): ?>
 
-            <section class="mission <?= ($proximaFase["jogo_nome"] === "MathChef") ? "mission-chef" : (($proximaFase["jogo_nome"] === "Queimada Matemática") ? "mission-queimada" : (($proximaFase["jogo_nome"] === "Memória Matemática" || $proximaFase["jogo_nome"] === "Memoria Matemática") ? "mission-memory" : "")) ?>">
+            <section class="mission <?= ($proximaFase["jogo_nome"] === "MathChef") ? "mission-chef" : "" ?>">
 
                 <div class="mission-content">
 
@@ -380,8 +343,7 @@ if ($hora < 12) {
 
 
                     <?php if ($linkProximaFase): ?>
-                        <a
-                            href="<?= htmlspecialchars($linkProximaFase, ENT_QUOTES, 'UTF-8') ?>?fase=<?= (int)$proximaFase["id"] ?>"
+                        <a href="<?= htmlspecialchars($linkProximaFase, ENT_QUOTES, 'UTF-8') ?>?fase=<?= (int) $proximaFase["id"] ?>"
                             class="mission-button">
                             CONTINUAR MISSÃO
                             <span>→</span>
@@ -412,15 +374,13 @@ if ($hora < 12) {
                     <div class="mission-object">
 
                         <?php if ($proximaFase["jogo_nome"] === "MathChef"): ?>
+
                             🍳
-                        <?php elseif ($proximaFase["jogo_nome"] === "MathSpace"): ?>
-                            🚀
-                        <?php elseif ($proximaFase["jogo_nome"] === "Queimada Matemática"): ?>
-                            <img src="assets/img/queimada.jpg" alt="Queimada Matemática" class="game-cover-icon">
-                        <?php elseif ($proximaFase["jogo_nome"] === "Memória Matemática" || $proximaFase["jogo_nome"] === "Memoria Matemática"): ?>
-                            <img src="assets/img/memoria.jpg" alt="Memória Matemática" class="game-cover-icon">
+
                         <?php else: ?>
-                            ✦
+
+                            🚀
+
                         <?php endif; ?>
 
                     </div>
@@ -470,89 +430,88 @@ if ($hora < 12) {
                     <?php
 
                     $totalFases =
-                        (int)$progressoJogos[$jogo["id"]]["total_fases"];
+                        (int) $progressoJogos[$jogo["id"]]["total_fases"];
 
                     $fasesConcluidas =
-                        (int)$progressoJogos[$jogo["id"]]["fases_concluidas"];
+                        (int) $progressoJogos[$jogo["id"]]["fases_concluidas"];
 
                     $progresso =
                         $totalFases > 0
                         ? ($fasesConcluidas / $totalFases) * 100
                         : 0;
 
-                    $nomeJogo = $jogo["nome"];
-                    $isChef = $nomeJogo === "MathChef";
-                    $isSpace = $nomeJogo === "MathSpace";
-                    $isMemory = $nomeJogo === "Memória Matemática" || $nomeJogo === "Memoria Matemática";
-                    $isQueimada = $nomeJogo === "Queimada Matemática";
+                    $nomeJogo = strtolower(trim($jogo["nome"]));
 
-                    $linkJogo = $rotasJogos[$nomeJogo] ?? "#";
-                    $classeJogo = $isChef ? "chef" : ($isSpace ? "space" : ($isMemory ? "memory" : ($isQueimada ? "queimada" : "")));
+                    $rotaJogo = "#";
+                    $classeJogo = "generic";
+                    $iconeJogo = "🎮";
+                    $kickerJogo = "DESAFIO MATEMÁTICO";
+                    $imagemFundo = "";
+                    $mostrarDecoracao = true;
+
+                    if ($nomeJogo === "mathchef") {
+                        $rotaJogo = "mathchef/mathchef.php";
+                        $classeJogo = "chef";
+                        $iconeJogo = "🍳";
+                        $kickerJogo = "COZINHA MATEMÁTICA";
+                    } elseif ($nomeJogo === "mathspace") {
+                        $rotaJogo = "mathspace/paginas/mathspace.php";
+                        $classeJogo = "space";
+                        $iconeJogo = "🚀";
+                        $kickerJogo = "EXPEDIÇÃO ESPACIAL";
+                    } elseif (strpos($nomeJogo, "mem") === 0) {
+                        $rotaJogo = "memoria-matematica/index.php";
+                        $classeJogo = "memory";
+                        $iconeJogo = "🧠";
+                        $kickerJogo = "DESAFIO DA MEMÓRIA";
+                        $imagemFundo = "assets/img/memoria.jpg";
+                        $mostrarDecoracao = false;
+                    } elseif (strpos($nomeJogo, "queimada") === 0) {
+                        $rotaJogo = "queimada-matematica/index.php";
+                        $classeJogo = "queimada";
+                        $iconeJogo = "🏐";
+                        $kickerJogo = "QUEIMADA MATEMÁTICA";
+                        $imagemFundo = "assets/img/queimada.jpg";
+                        $mostrarDecoracao = false;
+                    }
+
+                    $estiloImagem = $imagemFundo !== ""
+                        ? "background-image: linear-gradient(180deg, rgba(15, 18, 35, 0.20), rgba(15, 18, 35, 0.82)), url('" . $imagemFundo . "'); background-size: cover; background-position: center; background-repeat: no-repeat;"
+                        : "";
 
                     ?>
 
-                    <a
-                        href="<?= htmlspecialchars($linkJogo, ENT_QUOTES, 'UTF-8') ?>"
-                        class="world-card <?= $classeJogo ?>">
+                    <a href="<?= htmlspecialchars($rotaJogo, ENT_QUOTES, 'UTF-8') ?>"
+                        class="world-card <?= htmlspecialchars($classeJogo, ENT_QUOTES, 'UTF-8') ?>" <?= $estiloImagem !== "" ? 'style="' . htmlspecialchars($estiloImagem, ENT_QUOTES, 'UTF-8') . '"' : '' ?>>
 
-                        <div class="world-background">
+                        <?php if ($mostrarDecoracao): ?>
+                            <div class="world-background">
 
-                            <?php if ($isChef): ?>
-                                <span>⅓</span>
-                                <span>¼</span>
-                                <span>½</span>
-                                <span>⅔</span>
-                            <?php elseif ($isSpace): ?>
-                                <span>✦</span>
-                                <span>+</span>
-                                <span>π</span>
-                                <span>×</span>
-                            <?php elseif ($isMemory): ?>
-                                <span>?</span>
-                                <span>♧</span>
-                                <span>★</span>
-                                <span>?</span>
-                            <?php elseif ($isQueimada): ?>
-                                <span>●</span>
-                                <span>●</span>
-                                <span>↗</span>
-                                <span>●</span>
-                            <?php endif; ?>
+                                <?php if ($classeJogo === "chef"): ?>
+                                    <span>⅓</span>
+                                    <span>¼</span>
+                                    <span>½</span>
+                                    <span>⅔</span>
+                                <?php else: ?>
+                                    <span>✦</span>
+                                    <span>+</span>
+                                    <span>π</span>
+                                    <span>×</span>
+                                <?php endif; ?>
 
-                        </div>
+                            </div>
+                        <?php endif; ?>
 
-
-                        <div class="world-icon">
-                            <?php if ($isMemory): ?>
-                                <img src="assets/img/memoria.png" alt="Capa do jogo Memória Matemática" class="game-cover-icon">
-                            <?php elseif ($isQueimada): ?>
-                                <img src="assets/img/queimada.png" alt="Capa do jogo Queimada Matemática" class="game-cover-icon">
-                            <?php elseif ($isChef): ?>
-                                🍳
-                            <?php elseif ($isSpace): ?>
-                                🚀
-                            <?php else: ?>
-                                ✦
-                            <?php endif; ?>
-                        </div>
-
+                        <?php if ($classeJogo === "chef" || $classeJogo === "space"): ?>
+                            <div class="world-icon">
+                                <?= $iconeJogo ?>
+                            </div>
+                        <?php endif; ?>
 
                         <div class="world-info">
 
                             <span class="world-kicker">
-                                <?php
-                                if ($isChef) {
-                                    echo "COZINHA MATEMÁTICA";
-                                } elseif ($isSpace) {
-                                    echo "EXPEDIÇÃO ESPACIAL";
-                                } elseif ($isMemory) {
-                                    echo "DESAFIO DA MEMÓRIA";
-                                } elseif ($isQueimada) {
-                                    echo "QUEIMADA MATEMÁTICA";
-                                } else {
-                                    echo "DESAFIO MATEMÁTICO";
-                                }
-                                ?>
+                                <?= htmlspecialchars($kickerJogo, ENT_QUOTES, 'UTF-8') ?>
                             </span>
 
                             <h3>
@@ -582,9 +541,7 @@ if ($hora < 12) {
 
                             <div class="progress-track">
 
-                                <div
-                                    class="progress-fill"
-                                    style="width: <?= $progresso ?>%">
+                                <div class="progress-fill" style="width: <?= $progresso ?>%">
                                 </div>
 
                             </div>
@@ -642,8 +599,7 @@ if ($hora < 12) {
 
                     <div class="xp-track">
 
-                        <div
-                            style="width: <?= $porcentagemXP ?>%">
+                        <div style="width: <?= $porcentagemXP ?>%">
                         </div>
 
                     </div>
