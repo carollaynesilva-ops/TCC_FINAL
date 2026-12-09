@@ -1,0 +1,731 @@
+/* =========================================================
+   QUEIMADA MATEMÁTICA | MathRun
+   Arquivo: assets/css/queimada-matematica.css
+   Estilo complementar à estrutura atual de index.php
+   ========================================================= */
+
+:root {
+    --qm-bg: #fff8fb;
+    --qm-card: #ffffff;
+    --qm-text: #392d35;
+    --qm-muted: #806f79;
+    --qm-primary: #a94778;
+    --qm-primary-dark: #87345f;
+    --qm-primary-soft: #f8eaf1;
+    --qm-border: #eadde4;
+    --qm-blue: #4386d8;
+    --qm-blue-soft: #eef5ff;
+    --qm-red: #df6565;
+    --qm-red-soft: #fff0f0;
+    --qm-green: #258653;
+    --qm-shadow: 0 12px 32px rgba(74, 39, 59, .08);
+}
+
+/* Estrutura geral */
+body {
+    background:
+        radial-gradient(circle at 8% 4%, rgba(248, 225, 237, .65), transparent 28rem),
+        var(--qm-bg);
+    color: var(--qm-text);
+}
+
+.game-shell {
+    width: min(1100px, calc(100% - 32px));
+    margin: 32px auto 56px;
+    padding: 0;
+}
+
+.card-glass {
+    background: var(--qm-card);
+    border: 1px solid rgba(169, 71, 120, .14);
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: var(--qm-shadow);
+    margin-bottom: 20px;
+}
+
+.game-shell h1,
+.game-shell h2,
+.game-shell p {
+    margin-top: 0;
+}
+
+.game-shell h1 {
+    margin-bottom: 10px;
+    color: var(--qm-text);
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    letter-spacing: -.04em;
+}
+
+.game-shell h2 {
+    color: var(--qm-text);
+    letter-spacing: -.025em;
+}
+
+.game-shell p {
+    color: var(--qm-muted);
+    line-height: 1.65;
+}
+
+.game-shell a:not(.btn) {
+    color: var(--qm-primary);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.game-shell a:not(.btn):hover {
+    color: var(--qm-primary-dark);
+    text-decoration: underline;
+}
+
+.game-shell header.card-glass {
+    position: relative;
+    overflow: hidden;
+    padding: 30px;
+}
+
+.game-shell header.card-glass::after {
+    content: "♡";
+    position: absolute;
+    right: 28px;
+    top: 4px;
+    color: rgba(169, 71, 120, .09);
+    font-size: 7rem;
+    line-height: 1;
+    pointer-events: none;
+}
+
+.game-shell header.card-glass > * {
+    position: relative;
+    z-index: 1;
+}
+
+.game-shell header.card-glass p:first-child {
+    color: var(--qm-primary);
+    font-size: .82rem;
+    font-weight: 800;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+}
+
+/* Configuração dos times */
+.team-setup h2 {
+    margin-bottom: 6px;
+}
+
+.setup-players {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin: 22px 0;
+}
+
+.setup-player-field {
+    display: grid;
+    gap: 7px;
+    color: var(--qm-muted);
+    font-size: .88rem;
+    font-weight: 700;
+}
+
+.setup-player-field input,
+.answer-input-row input {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 14px;
+    border: 1px solid var(--qm-border);
+    border-radius: 12px;
+    outline: none;
+    background: #fff;
+    color: var(--qm-text);
+    font: inherit;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.setup-player-field input:focus,
+.answer-input-row input:focus {
+    border-color: var(--qm-primary);
+    box-shadow: 0 0 0 3px rgba(169, 71, 120, .12);
+}
+
+.setup-player-field input::placeholder,
+.answer-input-row input::placeholder {
+    color: #b6a8b0;
+}
+
+.setup-preview {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 14px 0 20px;
+}
+
+.setup-team {
+    display: grid;
+    gap: 8px;
+    padding: 15px;
+    border: 1px solid #dce9fa;
+    border-radius: 14px;
+    background: var(--qm-blue-soft);
+    color: #315f96;
+    line-height: 1.5;
+}
+
+.setup-team:nth-child(2) {
+    border-color: #f4dada;
+    background: var(--qm-red-soft);
+    color: #a84b4b;
+}
+
+/* Botões */
+.setup-actions,
+.answer-input-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 11px 18px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    cursor: pointer;
+    font: inherit;
+    font-size: .92rem;
+    font-weight: 800;
+    text-align: center;
+    text-decoration: none;
+    transition: transform .18s ease, background .18s ease, box-shadow .18s ease;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-primary {
+    background: var(--qm-primary);
+    color: #fff !important;
+    box-shadow: 0 5px 14px rgba(169, 71, 120, .2);
+}
+
+.btn-primary:hover {
+    background: var(--qm-primary-dark);
+    text-decoration: none !important;
+}
+
+.btn-outline-primary {
+    border-color: #d9a9c1;
+    background: #fff;
+    color: var(--qm-primary) !important;
+}
+
+.btn-outline-primary:hover {
+    background: var(--qm-primary-soft);
+    text-decoration: none !important;
+}
+
+/* Painel de informações da partida */
+.game-header {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.hud-item {
+    display: grid;
+    align-content: center;
+    gap: 7px;
+    min-height: 82px;
+    padding: 12px 8px;
+    border: 1px solid #f0e5eb;
+    border-radius: 14px;
+    background: #fffafd;
+    text-align: center;
+}
+
+.hud-item span {
+    color: var(--qm-muted);
+    font-size: .78rem;
+    font-weight: 700;
+}
+
+.hud-item strong {
+    color: var(--qm-primary-dark);
+    font-size: 1.35rem;
+    font-weight: 900;
+    line-height: 1.1;
+}
+
+/* Área de jogo e questão */
+.game-area {
+    display: none;
+}
+
+.game-area.ativo {
+    display: block;
+    animation: qm-appear .35s ease both;
+}
+
+@keyframes qm-appear {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.question-box {
+    padding: 18px 12px 12px;
+    text-align: center;
+}
+
+.question-box h2 {
+    max-width: 780px;
+    margin: 10px auto 0;
+    font-size: clamp(1.2rem, 2.8vw, 1.8rem);
+    line-height: 1.45;
+}
+
+.turn-indicator {
+    margin: 8px 0 16px;
+    padding: 12px 16px;
+    border: 1px solid #ead2df;
+    border-radius: 12px;
+    background: var(--qm-primary-soft);
+    color: var(--qm-primary-dark);
+    font-weight: 800;
+    text-align: center;
+}
+
+.active-player-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    margin: 0 0 18px;
+    padding: 16px;
+    border: 1px solid #ead2df;
+    border-radius: 14px;
+    background: #fff9fc;
+    box-shadow: none;
+}
+
+.active-player-card > span,
+.active-player-card small {
+    color: var(--qm-muted);
+}
+
+.active-player-card strong {
+    color: var(--qm-primary-dark);
+    font-size: 1.15rem;
+}
+
+.answer-area {
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+.answer-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 18px 0 22px;
+}
+
+.answer-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 62px;
+    padding: 13px 15px;
+    border: 1px solid var(--qm-border);
+    border-radius: 13px;
+    background: #fff;
+    color: var(--qm-text);
+    line-height: 1.45;
+}
+
+.answer-option strong {
+    display: grid;
+    flex: 0 0 32px;
+    width: 32px;
+    height: 32px;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--qm-primary-soft);
+    color: var(--qm-primary-dark);
+    font-size: .9rem;
+}
+
+.answer-form label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--qm-muted);
+    font-size: .9rem;
+    font-weight: 800;
+}
+
+.answer-input-row input {
+    flex: 1 1 220px;
+}
+
+.answer-input-row .btn {
+    flex: 0 0 auto;
+}
+
+/* Quadra e jogadores */
+.quadra {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 18px;
+    margin-top: 26px;
+}
+
+.time-panel {
+    min-width: 0;
+    padding: 17px;
+    border: 1px solid #dce9fa;
+    border-radius: 16px;
+    background: #f8fbff;
+}
+
+.time-vermelho {
+    border-color: #f2dada;
+    background: #fff9f9;
+}
+
+.time-heading {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 14px;
+}
+
+.time-heading strong,
+.time-heading small {
+    display: block;
+}
+
+.time-heading strong {
+    color: #315f96;
+    font-size: 1rem;
+}
+
+.time-vermelho .time-heading strong {
+    color: #a84b4b;
+}
+
+.time-heading small {
+    margin-top: 3px;
+    color: var(--qm-muted);
+    font-size: .78rem;
+}
+
+.team-dot {
+    flex: 0 0 13px;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: var(--qm-blue);
+    box-shadow: 0 0 0 4px rgba(67, 134, 216, .12);
+}
+
+.time-vermelho .team-dot {
+    background: var(--qm-red);
+    box-shadow: 0 0 0 4px rgba(223, 101, 101, .12);
+}
+
+.jogadores {
+    display: grid;
+    gap: 9px;
+}
+
+.personagem {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 11px 12px;
+    border: 1px solid #e5edf7;
+    border-radius: 10px;
+    background: #fff;
+    color: #315f96;
+    font-size: .88rem;
+}
+
+.time-vermelho .personagem {
+    border-color: #f4e2e2;
+    color: #a84b4b;
+}
+
+.personagem span {
+    color: var(--qm-muted);
+    font-size: .72rem;
+    font-weight: 700;
+}
+
+.personagem.eliminado {
+    opacity: .48;
+    text-decoration: line-through;
+}
+
+.personagem.acertou {
+    outline: 2px solid #48a878;
+    outline-offset: 1px;
+}
+
+.quadra-divider {
+    color: #b59aaa;
+    font-size: 1.05rem;
+    font-weight: 900;
+    letter-spacing: .08em;
+}
+
+/* Mensagens de resposta */
+.feedback-box {
+    margin-bottom: 12px;
+    padding: 13px 16px;
+    border-radius: 12px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.feedback-box.success {
+    border: 1px solid #c8ead5;
+    background: #eaf8ef;
+    color: #17683b;
+}
+
+.feedback-box.error {
+    border: 1px solid #f2d0d0;
+    background: #fff0f0;
+    color: #a72c2c;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.alert {
+    padding: 17px 19px;
+    border: 1px solid #f0dfb5;
+    border-radius: 14px;
+    background: #fff8e7;
+    color: #765b20;
+}
+
+/* Resultado final */
+.game-over-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: grid;
+    place-items: center;
+    overflow-y: auto;
+    padding: 18px;
+    background: rgba(38, 25, 34, .62);
+    backdrop-filter: blur(5px);
+}
+
+.game-over {
+    width: min(520px, 100%);
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 28px;
+    border: 1px solid rgba(255, 255, 255, .7);
+    border-radius: 22px;
+    background: #fff;
+    box-shadow: 0 24px 70px rgba(20, 10, 18, .25);
+    text-align: center;
+}
+
+.game-over h2 {
+    margin-bottom: 18px;
+    color: var(--qm-primary-dark);
+}
+
+.winner-box {
+    display: grid;
+    gap: 5px;
+    padding: 15px;
+    border-radius: 14px;
+    background: var(--qm-primary-soft);
+}
+
+.winner-box span {
+    color: var(--qm-muted);
+    font-size: .85rem;
+}
+
+.winner-box strong {
+    color: var(--qm-primary-dark);
+    font-size: 1.5rem;
+}
+
+.team-scoreboard {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 18px 0;
+}
+
+.team-score {
+    display: grid;
+    gap: 4px;
+    padding: 15px;
+    border: 1px solid #dce9fa;
+    border-radius: 13px;
+    background: var(--qm-blue-soft);
+    color: #315f96;
+}
+
+.team-score strong {
+    font-size: 1.5rem;
+}
+
+.team-score small {
+    color: var(--qm-muted);
+}
+
+.team-score-red {
+    border-color: #f2dada;
+    background: var(--qm-red-soft);
+    color: #a84b4b;
+}
+
+.game-over > p {
+    margin: 10px 0;
+}
+
+.game-over > p:last-child {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 20px;
+}
+
+#salvamentoStatus {
+    overflow-wrap: anywhere;
+    text-align: left;
+}
+
+/* Responsividade */
+@media (max-width: 900px) {
+    .game-header {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .setup-players {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 680px) {
+    .game-shell {
+        width: min(100% - 22px, 560px);
+        margin: 16px auto 34px;
+    }
+
+    .card-glass {
+        padding: 18px;
+        border-radius: 16px;
+    }
+
+    .game-shell header.card-glass {
+        padding: 23px 19px;
+    }
+
+    .game-shell header.card-glass::after {
+        right: 12px;
+        top: 10px;
+        font-size: 5rem;
+    }
+
+    .setup-preview,
+    .answer-options,
+    .team-scoreboard {
+        grid-template-columns: 1fr;
+    }
+
+    .game-header {
+        gap: 8px;
+        padding: 12px;
+    }
+
+    .hud-item {
+        min-height: 72px;
+        padding: 9px 5px;
+    }
+
+    .hud-item span {
+        font-size: .7rem;
+    }
+
+    .hud-item strong {
+        font-size: 1.15rem;
+    }
+
+    .quadra {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .quadra-divider {
+        text-align: center;
+    }
+
+    .answer-input-row {
+        flex-direction: column;
+    }
+
+    .answer-input-row .btn {
+        width: 100%;
+    }
+
+    .setup-actions .btn {
+        flex: 1 1 100%;
+    }
+
+    .game-over {
+        padding: 22px 17px;
+    }
+
+    .game-over > p:last-child .btn {
+        width: 100%;
+    }
+}
+
+@media (max-width: 380px) {
+    .setup-players {
+        grid-template-columns: 1fr;
+    }
+
+    .game-header {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .personagem {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 4px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
