@@ -193,6 +193,19 @@ if ($hora < 12) {
 
 
     <?php require_once __DIR__ . '/includes/acessibilidade-head.php'; ?>
+    <style>
+        /* Fonte branca nos cards Memória e Queimada */
+        .world-card.memoria .world-info,
+        .world-card.memoria .world-info h3,
+        .world-card.memoria .world-info p,
+        .world-card.memoria .world-kicker,
+        .world-card.queimada .world-info,
+        .world-card.queimada .world-info h3,
+        .world-card.queimada .world-info p,
+        .world-card.queimada .world-kicker {
+            color: #ffffff !important;
+        }
+    </style>
 </head>
 
 <body>
