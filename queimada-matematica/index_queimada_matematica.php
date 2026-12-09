@@ -225,8 +225,8 @@ $pageTitle = 'Queimada Matemática | MathRun';
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= h($pageTitle) ?></title>
-    <link rel="stylesheet" href="../assets/css/style.css">
-    <link rel="stylesheet" href="./assets/css/jogos.css">
+    <link rel="stylesheet" href="../assets/css/queimada-matematica.css">
+    
     <style>
         .game-shell{max-width:1100px;margin:32px auto;padding:20px}
         .card-glass{background:var(--card-bg,#fff);border:1px solid rgba(150,100,130,.18);border-radius:18px;padding:22px;box-shadow:0 8px 28px rgba(50,30,50,.07);margin-bottom:20px}
