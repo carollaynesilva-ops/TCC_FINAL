@@ -225,8 +225,8 @@ $pageTitle = 'Queimada Matemática | MathRun';
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= h($pageTitle) ?></title>
-    
-    <link rel="stylesheet" href="../assets/css/jogos.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="./assets/css/jogos.css">
     <style>
         .game-shell{max-width:1100px;margin:32px auto;padding:20px}
         .card-glass{background:var(--card-bg,#fff);border:1px solid rgba(150,100,130,.18);border-radius:18px;padding:22px;box-shadow:0 8px 28px rgba(50,30,50,.07);margin-bottom:20px}
@@ -272,13 +272,25 @@ $pageTitle = 'Queimada Matemática | MathRun';
         .btn-primary{background:#a94778;color:#fff}
         .btn-outline-primary{background:transparent;color:#a94778;border-color:#a94778}
         .alert{padding:16px;border-radius:12px;background:#fff4d8}
+        .game-topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+        .game-exit{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:11px 17px;border-radius:999px;background:#fff;color:#a33e70;border:1.5px solid #e8bfd2;text-decoration:none;font-weight:800;box-shadow:0 5px 16px rgba(120,45,85,.10);transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
+        .game-exit:hover{background:#fff0f6;transform:translateY(-2px);box-shadow:0 8px 20px rgba(120,45,85,.16)}
+        .game-exit:focus-visible{outline:3px solid #c45a89;outline-offset:3px}
+        .game-exit-icon{font-size:1.15rem;line-height:1}
+        @media(max-width:520px){.game-topbar{align-items:stretch}.game-exit{width:100%}}
         @media(max-width:760px){.setup-players{grid-template-columns:repeat(2,minmax(0,1fr))}.game-header{grid-template-columns:repeat(3,1fr)}.quadra{grid-template-columns:1fr}.quadra-divider{text-align:center}.answer-options{grid-template-columns:1fr}}
     </style>
 </head>
 <body>
 <main class="game-shell">
     <header class="card-glass">
-        <p>MathRun · Série <?= $serie ?>º ano</p>
+        <div class="game-topbar">
+            <p>MathRun · Série <?= $serie ?>º ano</p>
+            <a class="game-exit" href="../inicio.php" aria-label="Sair da Queimada Matemática e voltar à tela principal">
+                <span class="game-exit-icon" aria-hidden="true">←</span>
+                <span>Sair do jogo</span>
+            </a>
+        </div>
         <h1>Queimada Matemática</h1>
         <p>Monte dois times, responda às questões e tente manter todos os jogadores em quadra.</p>
         <p><strong>Dificuldade:</strong>
