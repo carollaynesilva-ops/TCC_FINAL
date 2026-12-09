@@ -139,7 +139,7 @@ foreach ($perguntasBanco as $pergunta) {
 
     <link
         rel="stylesheet"
-        href="assets/css/memoria-matematica.css"
+        href="../assets/css/memoria-matematica.css"
     >
 
     <?php require_once __DIR__ . '/../includes/acessibilidade-head.php'; ?>
